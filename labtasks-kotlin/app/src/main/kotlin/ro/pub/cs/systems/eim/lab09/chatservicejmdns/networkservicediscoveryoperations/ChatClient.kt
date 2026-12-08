@@ -2,6 +2,7 @@ package ro.pub.cs.systems.eim.lab09.chatservicejmdns.networkservicediscoveryoper
 
 import android.content.Context
 import android.util.Log
+import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import java.io.BufferedReader
 import java.io.IOException
