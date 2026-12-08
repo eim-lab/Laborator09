@@ -134,8 +134,6 @@ fabric.properties
 
 ### AndroidStudio Patch ###
 
-gradle/wrapper/gradle-wrapper.jar
-gradlew*
 
 .idea/
 
