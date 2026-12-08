@@ -134,18 +134,20 @@ public class ChatClient {
                 try {
                     while (!Thread.currentThread().isInterrupted()) {
                         String content = bufferedReader.readLine();
-                        if (content != null) {
-                            Log.d(Constants.TAG, "Received the message: " + content);
-                            Message message = new Message(content, Constants.MESSAGE_TYPE_RECEIVED);
-                            conversationHistory.add(message);
-                            if (context != null) {
-                                ChatActivity chatActivity = (ChatActivity)context;
-                                FragmentManager fragmentManager = chatActivity.getSupportFragmentManager();
-                                Fragment fragment = fragmentManager.findFragmentByTag(Constants.FRAGMENT_TAG);
-                                if (fragment instanceof ChatConversationFragment && fragment.isVisible()) {
-                                    ChatConversationFragment chatConversationFragment = (ChatConversationFragment)fragment;
-                                    chatConversationFragment.appendMessage(message);
-                                }
+                        if (content == null) {
+                            // end of stream: the other side closed the connection
+                            break;
+                        }
+                        Log.d(Constants.TAG, "Received the message: " + content);
+                        Message message = new Message(content, Constants.MESSAGE_TYPE_RECEIVED);
+                        conversationHistory.add(message);
+                        if (context != null) {
+                            ChatActivity chatActivity = (ChatActivity)context;
+                            FragmentManager fragmentManager = chatActivity.getSupportFragmentManager();
+                            Fragment fragment = fragmentManager.findFragmentByTag(Constants.FRAGMENT_TAG);
+                            if (fragment instanceof ChatConversationFragment && fragment.isVisible()) {
+                                ChatConversationFragment chatConversationFragment = (ChatConversationFragment)fragment;
+                                chatConversationFragment.appendMessage(message);
                             }
                         }
                     }

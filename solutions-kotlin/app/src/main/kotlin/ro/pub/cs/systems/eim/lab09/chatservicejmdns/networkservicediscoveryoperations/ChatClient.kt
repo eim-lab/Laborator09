@@ -114,18 +114,17 @@ class ChatClient(
                 Log.d(Constants.TAG, "Receiving messages from ${socket!!.inetAddress}:${socket!!.localPort}")
                 try {
                     while (!currentThread().isInterrupted) {
-                        val content = bufferedReader.readLine()
-                        if (content != null) {
-                            Log.d(Constants.TAG, "Received the message: $content")
-                            val message = Message(content, Constants.MESSAGE_TYPE_RECEIVED)
-                            conversationHistory.add(message)
-                            if (context != null) {
-                                val chatActivity = context as ChatActivity
-                                val fragmentManager: FragmentManager = chatActivity.supportFragmentManager
-                                val fragment: Fragment? = fragmentManager.findFragmentByTag(Constants.FRAGMENT_TAG)
-                                if (fragment is ChatConversationFragment && fragment.isVisible) {
-                                    fragment.appendMessage(message)
-                                }
+                        // end of stream: the other side closed the connection
+                        val content = bufferedReader.readLine() ?: break
+                        Log.d(Constants.TAG, "Received the message: $content")
+                        val message = Message(content, Constants.MESSAGE_TYPE_RECEIVED)
+                        conversationHistory.add(message)
+                        if (context != null) {
+                            val chatActivity = context as ChatActivity
+                            val fragmentManager: FragmentManager = chatActivity.supportFragmentManager
+                            val fragment: Fragment? = fragmentManager.findFragmentByTag(Constants.FRAGMENT_TAG)
+                            if (fragment is ChatConversationFragment && fragment.isVisible) {
+                                fragment.appendMessage(message)
                             }
                         }
                     }
