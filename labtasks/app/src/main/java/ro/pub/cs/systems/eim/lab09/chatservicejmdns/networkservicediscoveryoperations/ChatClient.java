@@ -91,7 +91,7 @@ public class ChatClient {
                 // iterate while the thread is not yet interrupted
                 // - get the content (a line) from the messageQueue, if available, using the take() method
                 // - if the content is not null
-                //   - send the content to the PrintWriter, as a line
+                //   - send the content to the PrintWriter, as a line, then call flush() (the writer is buffered)
                 //   - create a Message instance, with the content received and Constants.MESSAGE_TYPE_SENT as message type
                 //   - add the message to the conversationHistory
                 //   - if the ChatConversationFragment is visible (query the FragmentManager for the Constants.FRAGMENT_TAG tag)
@@ -114,8 +114,9 @@ public class ChatClient {
             if (bufferedReader != null) {
                 Log.d(Constants.TAG, "Receiving messages from " + socket.getInetAddress() + ":" + socket.getLocalPort());
                 // TODO: exercise 7
-                // iterate while the thread is not yet interrupted
+                // iterate while the thread is not yet interrupted, inside a try block that catches IOException (thrown when the socket is closed)
                 // - receive the content (a line) from the bufferedReader, if available
+                // - if the content is null, the other side closed the connection: exit the loop
                 // - if the content is not null
                 //   - create a Message instance, with the content received and Constants.MESSAGE_TYPE_RECEIVED as message type
                 //   - add the message to the conversationHistory
